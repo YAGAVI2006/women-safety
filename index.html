@@ -1,20 +1,567 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AURA Safety - Next-Gen AI Women Safety Platform with Emergency SOS, Fake Call Generator, Live Location Tracking, Unsafe Area AI Risk Engine, Voice Trigger & Smart Wearable Integration." />
-    <title>AURA Safety | AI Women Safety & Smart Protection Platform</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA Safety - Pure Vanilla JavaScript AI Women Safety Platform with Emergency SOS, Fake Call Generator, Live Location Tracking, AI Unsafe Area Risk Engine, Voice Trigger & Smart Wearables.">
+  <title>AURA Safety | AI Women Safety & Smart Protection Platform</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS & JS CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Active SOS High Priority Banner -->
+  <div id="sosBanner" class="sos-banner hidden">
+    <div class="sos-banner-content">
+      <span class="pulse-icon">🚨</span>
+      <span>EMERGENCY SOS ACTIVE — LIVE TELEMETRY & GPS STREAMING TO POLICE COMMAND & CONTACTS</span>
+    </div>
+    <button id="disarmSosBtn" class="btn-disarm">✕ Disarm SOS Alert</button>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Top Navbar -->
+    <header class="glass-panel navbar">
+      <div class="navbar-top">
+        <div class="brand">
+          <div class="brand-icon">🛡️</div>
+          <div>
+            <div class="brand-title-wrap">
+              <h1 class="brand-title">AURA <span class="highlight">SAFETY</span></h1>
+              <span class="badge-pill cyan">AI PROTECT 2.0</span>
+            </div>
+            <p class="brand-sub">Pure Vanilla JavaScript Women Security & Incident Prevention</p>
+          </div>
+        </div>
+
+        <div class="system-status">
+          <div class="status-pill">
+            <span id="voiceDot" class="dot gray"></span>
+            <span id="voiceStatusText">AI Voice: Standby</span>
+          </div>
+
+          <div class="status-pill">
+            <span class="icon">⌚</span>
+            <span id="wearableStatusText" class="bpm-text">76 BPM</span>
+          </div>
+
+          <button id="instantSosHeaderBtn" class="btn-sos-outline">
+            🛡️ INSTANT SOS
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="sos">🚨 Emergency SOS</button>
+        <button class="nav-tab" data-tab="fakecall">📞 Fake Call Generator</button>
+        <button class="nav-tab" data-tab="location">📍 Live Location</button>
+        <button class="nav-tab" data-tab="prediction">⚠️ Unsafe Area AI</button>
+        <button class="nav-tab" data-tab="voice">🎙️ Voice Activation</button>
+        <button class="nav-tab" data-tab="wearable">⌚ Smart Wearable</button>
+      </nav>
+    </header>
+
+    <!-- Main Section Panels -->
+    <main class="main-content">
+
+      <!-- SECTION 1: EMERGENCY SOS -->
+      <section id="tab-sos" class="tab-panel active">
+        <div class="grid-2">
+          
+          <!-- SOS Pulse Trigger Card -->
+          <div id="sosPanel" class="glass-panel text-center p-32">
+            <div class="panel-badge-wrap">
+              <span id="sosStatusBadge" class="badge-pill cyan">READY & SAFE</span>
+            </div>
+
+            <h2 id="sosTitle" class="section-title">Instant Emergency SOS</h2>
+            <p id="sosDesc" class="section-desc">
+              Tap the shield button below to immediately broadcast your location and alert your emergency contacts.
+            </p>
+
+            <div class="sos-btn-wrapper">
+              <div id="ripple1" class="ripple-ring hidden"></div>
+              <div id="ripple2" class="ripple-ring hidden" style="animation-delay: 0.6s;"></div>
+              <button id="bigSosBtn" class="sos-pulse-btn">
+                <span class="sos-icon">🛡️</span>
+                <span id="sosBtnText">SOS</span>
+              </button>
+            </div>
+
+            <div id="countdownMsg" class="countdown-msg hidden">
+              Broadcasting in <span id="countdownVal">3</span>s... <button id="cancelCountdownBtn" class="link-btn">Cancel</button>
+            </div>
+
+            <div class="controls-row">
+              <button id="toggleSirenBtn" class="glass-panel btn-control">
+                🔊 Loud Siren Alarm
+              </button>
+              <button id="toggleModeBtn" class="glass-panel btn-control">
+                ⏱️ Mode: 3s Safety Delay
+              </button>
+            </div>
+
+            <div class="helplines-wrap">
+              <p class="sub-label">DIRECT EMERGENCY DIAL HELPLINES</p>
+              <div class="btn-group">
+                <a href="tel:911" class="btn-sos-outline text-decoration-none">📞 Call 911 Police</a>
+                <a href="tel:1091" class="btn-neon text-decoration-none">📞 Women Helpline 1091</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Contacts & Telemetry Log -->
+          <div class="flex-column gap-24">
+            
+            <div class="glass-panel p-24">
+              <h3 class="panel-heading">👥 Trusted Emergency Contacts (<span id="contactCount">3</span>)</h3>
+              <div id="contactsList" class="flex-column gap-10 margin-b-20">
+                <!-- Dynamic Contacts Rendered by JS -->
+              </div>
+
+              <form id="addContactForm" class="flex-row gap-8">
+                <input type="text" id="contactNameInput" placeholder="Name (e.g. Dad)" class="glass-input flex-1" required>
+                <input type="tel" id="contactPhoneInput" placeholder="Phone Number" class="glass-input flex-1" required>
+                <button type="submit" class="btn-neon">+ Add</button>
+              </form>
+            </div>
+
+            <div class="glass-panel p-24 flex-1">
+              <h3 class="panel-heading">📡 Live Dispatch Log & Telemetry</h3>
+              <div id="dispatchLogs" class="logs-container">
+                <div class="empty-state">No active emergency dispatch logs. Trigger Emergency SOS to initiate live telemetry broadcast.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: FAKE CALL GENERATOR -->
+      <section id="tab-fakecall" class="tab-panel">
+        <div class="grid-2">
+          
+          <div class="glass-panel p-28">
+            <h2 class="section-title flex-align-center gap-10">📞 Fake Call Generator</h2>
+            <p class="section-desc">Simulate an authentic incoming phone call with realistic ringing and voice dialog to safely exit uncomfortable situations.</p>
+
+            <div class="margin-b-24">
+              <label class="input-label">SELECT CALL DELAY TIMER</label>
+              <div class="grid-4 gap-10">
+                <button class="glass-panel btn-preset active" data-sec="0">Instant</button>
+                <button class="glass-panel btn-preset" data-sec="5">5 Sec</button>
+                <button class="glass-panel btn-preset" data-sec="15">15 Sec</button>
+                <button class="glass-panel btn-preset" data-sec="30">30 Sec</button>
+              </div>
+              <div id="callScheduledMsg" class="scheduled-msg hidden">
+                ⏱️ Incoming call in <span id="callCountdownVal">5</span>s... <button id="cancelCallScheduleBtn" class="link-btn text-red">Cancel</button>
+              </div>
+            </div>
+
+            <div class="margin-b-24">
+              <label class="input-label">CHOOSE CALLER PROFILE</label>
+              <div id="callerProfilesList" class="flex-column gap-10">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="border-t pt-20">
+              <label class="input-label">CREATE CUSTOM CALLER</label>
+              <form id="customCallerForm" class="flex-column gap-10">
+                <input type="text" id="customCallerName" placeholder="Caller Name (e.g. Inspector Davis)" class="glass-input" required>
+                <input type="text" id="customCallerScript" placeholder="Spoken Voice Script Line" class="glass-input" required>
+                <button type="submit" class="btn-neon justify-center">+ Save & Select Profile</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Realistic Phone Screen Simulator -->
+          <div class="flex-center">
+            <div class="phone-screen">
+              <div class="phone-notch-wrap">
+                <div class="phone-notch"></div>
+              </div>
+
+              <div class="phone-content">
+                <div id="phoneAvatar" class="phone-avatar">👨‍👧</div>
+                <h3 id="phoneCallerName" class="phone-name">Dad</h3>
+                <p id="phoneCallerNumber" class="phone-number">+1 (555) 019-8821</p>
+
+                <div id="phoneCallBadge" class="badge-pill gray margin-t-12">
+                  Press "Test Incoming Call" below
+                </div>
+
+                <div id="spokenDialogueBox" class="dialogue-box hidden">
+                  <span class="icon">🔊</span>
+                  <div id="dialogueText">"Hey sweetheart! I am pulling up in 2 minutes."</div>
+                </div>
+              </div>
+
+              <div class="phone-actions">
+                <div id="ringingActions" class="flex-space-around hidden">
+                  <button id="declineCallBtn" class="btn-phone decline">📞</button>
+                  <button id="answerCallBtn" class="btn-phone answer pulse">📞</button>
+                </div>
+
+                <div id="ongoingActions" class="flex-center hidden">
+                  <button id="endCallBtn" class="btn-phone decline">📞</button>
+                </div>
+
+                <div id="idleActions" class="flex-center">
+                  <button id="triggerTestCallBtn" class="btn-neon round-pill">▶ Test Incoming Call Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: LIVE LOCATION SHARING -->
+      <section id="tab-location" class="tab-panel">
+        <div class="grid-2">
+          
+          <div class="glass-panel p-24 flex-column gap-16">
+            <div class="flex-space-between flex-wrap gap-12">
+              <div>
+                <h2 class="section-title flex-align-center gap-10">📍 Live Location & Safe Hub Map</h2>
+                <p class="section-desc">GPS Coordinates: 40.7128, -74.0060 (Central District)</p>
+              </div>
+
+              <div class="flex-row gap-6 flex-wrap">
+                <button class="pill-filter active" data-filter="ALL">All Safe Hubs</button>
+                <button class="pill-filter" data-filter="police">👮 Police</button>
+                <button class="pill-filter" data-filter="hospital">🏥 Hospital</button>
+                <button class="pill-filter" data-filter="haven">🛡️ Haven</button>
+                <button class="pill-filter" data-filter="pharmacy">💊 24h Pharmacy</button>
+              </div>
+            </div>
+
+            <!-- Leaflet Map Div -->
+            <div id="locationMap" class="map-container"></div>
+          </div>
+
+          <div class="flex-column gap-24">
+            
+            <div class="glass-panel p-24">
+              <h3 class="panel-heading">🔗 Share Live Tracking Link</h3>
+              <p class="section-desc margin-b-16">Generate a secure tracking link for family or friends to track your movement in real-time.</p>
+
+              <div class="flex-row gap-12 margin-b-16 flex-wrap">
+                <div class="flex-1 min-w-130">
+                  <label class="sub-label">LINK EXPIRY</label>
+                  <select id="linkExpirySelect" class="glass-input width-100">
+                    <option value="30m">30 Minutes</option>
+                    <option value="2h" selected>2 Hours</option>
+                    <option value="8h">8 Hours</option>
+                    <option value="arrival">Until Destination</option>
+                  </select>
+                </div>
+
+                <div class="flex-1 min-w-130">
+                  <label class="sub-label">SECURITY PIN</label>
+                  <input type="text" id="linkPinInput" value="8921" class="glass-input width-100">
+                </div>
+              </div>
+
+              <div class="share-url-box">
+                <span id="shareUrlText" class="url-text">https://aura-safety.app/track/live?id=usr-9821&pin=8921</span>
+                <button id="copyShareUrlBtn" class="btn-neon btn-sm">Copy Link</button>
+              </div>
+            </div>
+
+            <div class="glass-panel p-24 flex-1">
+              <h3 class="panel-heading">🛡️ Verified Safe Havens Nearby</h3>
+              <div id="safeHavensDirectory" class="flex-column gap-10 max-h-220 overflow-y">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: UNSAFE AREA AI PREDICTION -->
+      <section id="tab-prediction" class="tab-panel">
+        <div class="grid-2">
+          
+          <div class="glass-panel p-24 flex-column gap-20">
+            <div class="flex-space-between flex-wrap gap-16">
+              <div>
+                <h2 class="section-title flex-align-center gap-10">⚠️ Unsafe Area AI Prediction & Routing</h2>
+                <p class="section-desc">AI evaluates street lighting, crime telemetry, and time of day.</p>
+              </div>
+
+              <div class="glass-panel p-12 text-center border-amber">
+                <div class="sub-label">LOCATION AI SAFETY INDEX</div>
+                <div id="safetyScoreVal" class="score-number">88 / 100</div>
+                <span id="safetyRiskBadge" class="badge-pill green">SAFE</span>
+              </div>
+            </div>
+
+            <!-- Heatmap Map Div -->
+            <div id="riskMap" class="map-container"></div>
+
+            <div class="flex-space-between flex-wrap gap-12">
+              <button id="toggleHeatmapBtn" class="btn-neon btn-sm">Hide Risk Heatmap Zones</button>
+              <button id="openReportModalBtn" class="btn-sos-outline btn-sm">⚠️ Flag Unsafe Area / Streetlight</button>
+            </div>
+          </div>
+
+          <div class="flex-column gap-24">
+            
+            <div class="glass-panel p-24">
+              <h3 class="panel-heading">🧭 AI Safe Navigation Route Planner</h3>
+
+              <div class="grid-2 gap-12 margin-b-20">
+                <div id="routeBtnSafest" class="glass-panel route-card active">
+                  <div class="flex-space-between">
+                    <span class="text-cyan font-bold text-xs">RECOMMENDED</span>
+                    <span class="badge-pill cyan">SCORE 92</span>
+                  </div>
+                  <div class="route-title">🛡️ AI Safest Route</div>
+                  <div class="route-sub">1.5 km • 18 min walk (Well-lit)</div>
+                </div>
+
+                <div id="routeBtnFastest" class="glass-panel route-card">
+                  <div class="flex-space-between">
+                    <span class="text-red font-bold text-xs">HIGH RISK</span>
+                    <span class="badge-pill red">SCORE 48</span>
+                  </div>
+                  <div class="route-title">⚡ Direct Shortcut</div>
+                  <div class="route-sub">1.2 km • 14 min walk (Dark alley)</div>
+                </div>
+              </div>
+
+              <div id="routeDetailsBox" class="route-details-box">
+                <h4 id="routeNameText" class="text-cyan margin-b-8">AURA AI Safest Route Details:</h4>
+                <ul id="routeFeaturesList" class="feature-list">
+                  <!-- Rendered by JS -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="glass-panel p-24 flex-1">
+              <h3 class="panel-heading">⚠️ Community Threat Flags (<span id="reportCount">0</span>)</h3>
+              
+              <form id="reportForm" class="report-form hidden margin-b-16">
+                <h4 class="text-amber text-sm margin-b-10">Flag Hazard to AI Safety Model</h4>
+                <select id="reportTypeSelect" class="glass-input width-100 margin-b-10 text-sm">
+                  <option value="LIGHTING">Broken / Dark Streetlights</option>
+                  <option value="HARASSMENT">Suspicious Loitering / Harassment</option>
+                  <option value="ALLEY">Unsafe Construction Blockade</option>
+                </select>
+                <textarea id="reportDescInput" placeholder="Describe hazard location..." class="glass-input width-100 text-sm margin-b-10" style="height:60px;" required></textarea>
+                <div class="flex-row gap-8">
+                  <button type="submit" class="btn-neon flex-1 justify-center">Submit Report</button>
+                  <button type="button" id="closeReportBtn" class="link-btn text-muted">Cancel</button>
+                </div>
+              </form>
+
+              <div id="reportsList" class="logs-container">
+                <div class="empty-state">No recent hazard reports flagged in this grid. Click "Flag Unsafe Area" above to submit alerts.</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 5: VOICE ACTIVATION -->
+      <section id="tab-voice" class="tab-panel">
+        <div class="grid-2">
+          
+          <div class="glass-panel p-28 text-center flex-column flex-center">
+            <div id="micCircle" class="mic-circle">🎙️</div>
+
+            <h2 class="section-title margin-b-8">AI Voice Trigger (Hands-Free SOS)</h2>
+            <p class="section-desc max-w-380 margin-b-24">Continuous ambient speech recognition allows you to invoke Emergency SOS by simply calling out preset distress keyphrases.</p>
+
+            <div class="waveform-box margin-b-24">
+              <div class="wave-bar"></div>
+              <div class="wave-bar" style="animation-delay: 0.3s;"></div>
+              <div class="wave-bar" style="animation-delay: 0.6s;"></div>
+              <div class="wave-bar" style="animation-delay: 0.2s;"></div>
+              <div class="wave-bar" style="animation-delay: 0.8s;"></div>
+              <div class="wave-bar" style="animation-delay: 0.5s;"></div>
+            </div>
+
+            <div class="transcript-box width-100 margin-b-24">
+              <div class="sub-label">LIVE AMBIENT TRANSCRIPT STREAM</div>
+              <div id="liveTranscriptText" class="transcript-text">"Listening for safety keywords..."</div>
+            </div>
+
+            <button id="toggleVoiceBtn" class="btn-neon width-100 justify-center p-14 text-md">
+              Disable AI Voice Listener
+            </button>
+          </div>
+
+          <div class="flex-column gap-24">
+            
+            <div class="glass-panel p-24">
+              <h3 class="panel-heading">📻 Active Distress Keyphrases</h3>
+
+              <div id="keyphrasesList" class="flex-row flex-wrap gap-8 margin-b-20">
+                <!-- Rendered by JS -->
+              </div>
+
+              <form id="addKeyphraseForm" class="flex-row gap-8">
+                <input type="text" id="newKeyphraseInput" placeholder='Add phrase e.g. "Security Code Red"' class="glass-input flex-1 text-sm" required>
+                <button type="submit" class="btn-neon">+ Add Phrase</button>
+              </form>
+
+              <div class="border-t pt-16 margin-t-20">
+                <p class="sub-label margin-b-10">TEST VOICE TRIGGER SIMULATION</p>
+                <div class="flex-row gap-8 flex-wrap">
+                  <button class="btn-sos-outline btn-sm btn-test-voice" data-phrase="help me">🗣️ Test "help me"</button>
+                  <button class="btn-sos-outline btn-sm btn-test-voice" data-phrase="guardian sos">🗣️ Test "guardian sos"</button>
+                  <button class="btn-sos-outline btn-sm btn-test-voice" data-phrase="code red">🗣️ Test "code red"</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-24 flex-1">
+              <h3 class="panel-heading">📈 Voice Engine Recognition History</h3>
+              <div id="voiceLogsList" class="logs-container">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 6: SMART WEARABLES -->
+      <section id="tab-wearable" class="tab-panel">
+        <div class="grid-2">
+          
+          <div class="glass-panel p-28 flex-column gap-20">
+            <div class="flex-space-between flex-align-center">
+              <div class="flex-row flex-align-center gap-14">
+                <div class="wearable-icon-box">⌚</div>
+                <div>
+                  <h2 class="section-title text-md">AURA Smart Safety Band X1</h2>
+                  <div class="text-muted text-xs">Smart Ring & Band • Bluetooth 5.2 BLE</div>
+                </div>
+              </div>
+              <span id="wearableConnBadge" class="badge-pill cyan">Connected</span>
+            </div>
+
+            <div class="grid-3 gap-12">
+              <div class="glass-panel p-12 text-center bg-dark-60">
+                <div class="icon">🔋</div>
+                <div class="sub-label">BATTERY</div>
+                <div class="text-lg font-bold">88%</div>
+              </div>
+              <div class="glass-panel p-12 text-center bg-dark-60">
+                <div class="icon">📶</div>
+                <div class="sub-label">SIGNAL</div>
+                <div class="text-lg font-bold">-54 dBm</div>
+              </div>
+              <div class="glass-panel p-12 text-center bg-dark-60">
+                <div class="icon">⚡</div>
+                <div class="sub-label">SYNC</div>
+                <div class="text-sm font-bold margin-t-4">Just Now</div>
+              </div>
+            </div>
+
+            <div id="bpmBox" class="glass-panel p-20 text-center bg-dark-80">
+              <div class="flex-center gap-10 margin-b-8">
+                <span class="heart-pulse">❤️</span>
+                <span id="bigBpmVal" class="bpm-huge">76</span>
+                <span class="text-muted font-bold">BPM</span>
+              </div>
+              <div id="bpmStatusMsg" class="text-cyan font-bold text-sm">
+                ✓ Normal Resting Biometric Heart Rate
+              </div>
+
+              <!-- BPM Bar Graph -->
+              <div id="bpmBarGraph" class="bar-graph-container">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <button id="toggleDeviceConnBtn" class="btn-neon justify-center p-12">
+              🔄 Disconnect Band Telemetry
+            </button>
+          </div>
+
+          <div class="flex-column gap-24">
+            
+            <div class="glass-panel p-24">
+              <h3 class="panel-heading">🎛️ Biometric Panic SOS Trigger Engine</h3>
+              <p class="section-desc margin-b-20">When your heart rate surges rapidly past the safety threshold due to panic, AURA automatically dispatches SOS alerts.</p>
+
+              <div class="margin-b-20">
+                <div class="flex-space-between text-sm font-bold margin-b-8">
+                  <span>PANIC BPM THRESHOLD:</span>
+                  <span id="thresholdValText" class="text-red">140 BPM</span>
+                </div>
+                <input type="range" id="thresholdRange" min="110" max="170" value="140" class="width-100 accent-red">
+              </div>
+
+              <div class="flex-space-between flex-align-center bg-dark-60 p-12-16 round-12 margin-b-20">
+                <span class="text-sm font-semibold">Auto-Trigger SOS on Panic Spike</span>
+                <input type="checkbox" id="autoSosCheck" checked class="check-lg">
+              </div>
+
+              <button id="simulatePanicBtn" class="btn-sos-outline width-100 justify-center p-12 text-sm">
+                ⚡ Simulate Sudden Heart-Rate Spike (154 BPM)
+              </button>
+            </div>
+
+            <div class="glass-panel p-24 flex-1">
+              <h3 class="panel-heading">🛡️ Smartwatch Hardware Button Gestures</h3>
+              <p class="section-desc margin-b-20">Smartwatch users can trigger discreet emergency SOS by double-clicking the side crown button.</p>
+
+              <div class="flex-center">
+                <button id="gestureBtn" class="glass-panel gesture-card">
+                  <div class="gesture-icon">⌚ 💥</div>
+                  <div class="gesture-title">Double-Press Crown</div>
+                  <div class="gesture-sub">Simulate Hardware SOS</div>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-badges">
+        <span>🔒 256-Bit Encrypted Broadcast</span>
+        <span>📡 Continuous GPS Telemetry</span>
+        <span>🤖 AI Danger Heatmap Model 2.0</span>
+        <span>⌚ Web Bluetooth 5.2 Protocol</span>
+      </div>
+      <p>© 2026 AURA Safety Platform — Pure Vanilla JavaScript AI Women Safety Platform.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
 </html>
