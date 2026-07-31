@@ -102,7 +102,7 @@ function getAudioContext() {
   return audioCtx;
 }
 
-function startSirenAudio() {
+function startSirenAudio(minFreq = 750, maxFreq = 1300) {
   try {
     const ctx = getAudioContext();
     if (!ctx) return;
@@ -120,8 +120,8 @@ function startSirenAudio() {
     sirenOsc2.connect(sirenGain);
     sirenGain.connect(ctx.destination);
 
-    sirenOsc1.frequency.setValueAtTime(800, ctx.currentTime);
-    sirenOsc2.frequency.setValueAtTime(805, ctx.currentTime);
+    sirenOsc1.frequency.setValueAtTime(minFreq, ctx.currentTime);
+    sirenOsc2.frequency.setValueAtTime(minFreq + 5, ctx.currentTime);
 
     sirenOsc1.start();
     sirenOsc2.start();
@@ -131,11 +131,11 @@ function startSirenAudio() {
       if (!sirenOsc1) return clearInterval(interval);
       const now = ctx.currentTime;
       if (low) {
-        sirenOsc1.frequency.exponentialRampToValueAtTime(1300, now + 0.3);
-        sirenOsc2.frequency.exponentialRampToValueAtTime(1305, now + 0.3);
+        sirenOsc1.frequency.exponentialRampToValueAtTime(maxFreq, now + 0.3);
+        sirenOsc2.frequency.exponentialRampToValueAtTime(maxFreq + 5, now + 0.3);
       } else {
-        sirenOsc1.frequency.exponentialRampToValueAtTime(750, now + 0.3);
-        sirenOsc2.frequency.exponentialRampToValueAtTime(755, now + 0.3);
+        sirenOsc1.frequency.exponentialRampToValueAtTime(minFreq, now + 0.3);
+        sirenOsc2.frequency.exponentialRampToValueAtTime(minFreq + 5, now + 0.3);
       }
       low = !low;
     }, 400);
