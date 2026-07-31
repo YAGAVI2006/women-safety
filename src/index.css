@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #090d16;
+  --bg-card: rgba(22, 27, 46, 0.75);
+  --bg-card-hover: rgba(30, 37, 62, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(255, 46, 99, 0.4);
+  
+  --primary-sos: #ff2e63;
+  --primary-sos-glow: rgba(255, 46, 99, 0.5);
+  --neon-cyan: #00f5d4;
+  --neon-cyan-glow: rgba(0, 245, 212, 0.3);
+  --accent-purple: #9d4edd;
+  --warning-amber: #ff9900;
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255, 46, 99, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(0, 245, 212, 0.05) 0%, transparent 55%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 20, 35, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-sos);
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.glass-panel-glow {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 25px rgba(255, 46, 99, 0.25);
+}
+
+.glass-input {
+  background: rgba(15, 20, 35, 0.7);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+/* SOS Pulsing Animation */
+@keyframes pulse-sos {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 99, 0.8), 0 0 30px rgba(255, 46, 99, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 25px rgba(255, 46, 99, 0), 0 0 50px rgba(255, 46, 99, 0.8);
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 99, 0), 0 0 30px rgba(255, 46, 99, 0.5);
+    transform: scale(1);
+  }
+}
+
+.sos-pulse-btn {
+  background: linear-gradient(135deg, #ff2e63 0%, #d6004c 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  animation: pulse-sos 2s infinite;
+  transition: transform 0.2s ease;
+}
+
+.sos-pulse-btn:active {
+  transform: scale(0.95);
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.ripple-ring {
+  position: absolute;
+  border: 2px solid var(--primary-sos);
+  border-radius: 50%;
+  animation: ripple 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+/* Custom Neon Buttons */
+.btn-neon {
+  background: rgba(0, 245, 212, 0.1);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-neon:hover {
+  background: var(--neon-cyan);
+  color: #090d16;
+  box-shadow: 0 0 20px var(--neon-cyan-glow);
+}
+
+.btn-sos-outline {
+  background: rgba(255, 46, 99, 0.12);
+  color: var(--primary-sos);
+  border: 1px solid var(--primary-sos);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sos-outline:hover {
+  background: var(--primary-sos);
+  color: white;
+  box-shadow: 0 0 20px var(--primary-sos-glow);
+}
+
+/* Waveform Bars Animation */
+@keyframes wave-bounce {
+  0%, 100% { height: 6px; }
+  50% { height: 28px; }
+}
+
+.wave-bar {
+  width: 4px;
+  background-color: var(--neon-cyan);
+  border-radius: 2px;
+  animation: wave-bounce 1.2s ease-in-out infinite;
+}
+
+/* Phone Incoming Call Modal */
+.phone-screen {
+  background: radial-gradient(circle at center, #1e2538 0%, #0d111c 100%);
+  border: 4px solid #2d3748;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* Leaflet Map Dark Theme Overrides */
+.leaflet-container {
+  background: #0f1423 !important;
+  border-radius: 16px;
+}
+
+.leaflet-tile {
+  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+/* Badge styling */
+.badge-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
