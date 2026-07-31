@@ -70,7 +70,25 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnsafeAreaModule();
   initVoiceModule();
   initWearableModule();
+  initKeyboardShortcuts();
 });
+
+// Quick Keyboard Shortcut Listener (Double Spacebar Emergency SOS)
+let lastSpacePress = 0;
+function initKeyboardShortcuts() {
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+      const now = Date.now();
+      if (now - lastSpacePress < 450) {
+        // Double space detected
+        e.preventDefault();
+        switchTab('sos');
+        triggerSosDispatch();
+      }
+      lastSpacePress = now;
+    }
+  });
+}
 
 // ----------------------------------------------------
 // Web Audio & Speech Synthesizer
