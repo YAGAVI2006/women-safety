@@ -177,11 +177,12 @@ function stopRingtone() {
   if (ringtoneInterval) { clearInterval(ringtoneInterval); ringtoneInterval = null; }
 }
 
-function speakDialogue(text) {
+function speakDialogue(text, pitch = 1.0, rate = 1.0) {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = 1.0;
+    u.pitch = pitch;
+    u.rate = rate;
     window.speechSynthesis.speak(u);
   }
 }
