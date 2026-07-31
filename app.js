@@ -1,6 +1,7 @@
-// AURA Safety Platform - Pure Vanilla JavaScript Engine
+// Load initial contacts and profiles from localStorage if present
+const savedContacts = localStorage.getItem('aura_contacts');
+const savedProfiles = localStorage.getItem('aura_profiles');
 
-// State Store
 const state = {
   activeTab: 'sos',
   isSosActive: false,
@@ -17,13 +18,13 @@ const state = {
     lng: -74.0060,
     address: 'Downtown Metro Avenue, Central District'
   },
-  contacts: [
+  contacts: savedContacts ? JSON.parse(savedContacts) : [
     { id: 1, name: 'Mom (Primary)', phone: '+1 (555) 019-2834' },
     { id: 2, name: 'Sister / Guardian', phone: '+1 (555) 012-9988' },
     { id: 3, name: 'Metro Police Command', phone: '911' }
   ],
   dispatchLogs: [],
-  callerProfiles: [
+  callerProfiles: savedProfiles ? JSON.parse(savedProfiles) : [
     { id: 1, name: 'Dad', number: '+1 (555) 019-8821', avatar: '👨‍👧', script: 'Hey sweetheart! Where are you right now? I am pulling up to pick you up in 2 minutes, wait right there.' },
     { id: 2, name: 'Police Officer Davis', number: 'Metro Precinct - Direct', avatar: '👮‍♂️', script: 'This is Officer Davis from Metro Police Dispatch. We have your live GPS location tracked and units in the area.' },
     { id: 3, name: 'Mom', number: '+1 (555) 012-4490', avatar: '👩‍👧', script: 'Hi honey! Are you on your way? Stay on the phone with me until you step inside.' },
