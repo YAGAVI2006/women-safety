@@ -1,16 +1,93 @@
-# React + Vite
+# 🛡️ AURA Safety - AI Women Safety & Smart Protection Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A comprehensive, next-generation AI-powered emergency response and proactive personal security platform designed to empower women with real-time risk prediction, instant SOS dispatch, realistic fake call generation, live location streaming, hands-free voice trigger, and wearable biometric telemetry.
 
-Currently, two official plugins are available:
+![AURA Safety Platform](https://img.shields.io/badge/AURA_Safety-AI_Protect_2.0-00f5d4?style=for-the-badge&logo=shield)
+![React 19](https://img.shields.io/badge/React-19.0-61dafb?style=for-the-badge&logo=react)
+![Vite 8](https://img.shields.io/badge/Vite-8.0-646cff?style=for-the-badge&logo=vite)
+![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🌟 Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🚨 1. Emergency SOS Center
+- **Instant & Countdown Dispatch**: One-tap SOS trigger with a 3-second safety cancel timer or instant zero-delay dispatch mode.
+- **Web Audio Siren Alarm**: High-pitch emergency siren synthesizer using Web Audio API to deter aggressors.
+- **Encrypted Dispatch Telemetry**: Real-time log broadcasting live GPS coordinates, ambient audio recording stream status, battery level, and BLE signal to emergency contacts & 911 police command.
+- **Helpline Quick Dials**: Instant direct dial links to Police (911) and Women Helpline (1091).
 
-## Expanding the Oxlint configuration
+### 📞 2. Fake Call Generator
+- **Customizable Caller Profiles**: Choose or build callers (e.g., *Dad*, *Mom*, *Police Officer*, *Manager*) with custom caller ID, phone number, and avatar.
+- **Realistic Mobile Incoming Call UI**: Authentic full-screen mobile phone call screen with Answer/Decline controls, Web Audio ringtone oscillator, call duration counter, and Web Speech dialogue synthesis.
+- **Timer Presets**: Schedule incoming calls instantly or with 5s, 15s, or 30s delays.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 📍 3. Live Location Sharing & Verified Safe Hubs
+- **Interactive Live Map**: Leaflet.js map with user marker and dynamic safe distance radius.
+- **Shareable Live Track Links**: Generate encrypted tracking links with security PIN protection and customizable expiry times (30m, 2h, 8h, or destination arrival).
+- **Verified Safe Havens**: Categorized map markers and directory for 1st Precinct Police Stations, 24/7 Hospitals, Verified Women Havens, and 24-Hour Pharmacies.
+
+### ⚠️ 4. Unsafe Area AI Risk Engine & Safe Route Planner
+- **Location AI Safety Index**: Dynamic safety score (0 - 100%) calculated based on time-of-day, street lighting density, historical crime data, and crowd telemetry.
+- **Danger Zone Heatmaps**: Visual risk overlay with detailed threat explanations.
+- **Safest Route vs. Direct Shortcut Engine**: Recommends well-lit, high-safety score paths monitored by CCTV & police stations instead of dark isolated alleys.
+- **Community Hazard Reporter**: Submit real-time flags for broken streetlights or suspicious loitering.
+
+### 🎙️ 5. AI Voice Activation (Hands-Free SOS)
+- **Continuous Speech Recognition**: Web Speech API listener tracking distress keyphrases (*"help me"*, *"guardian sos"*, *"code red"*, *"emergency"*, *"save me"*).
+- **Animated Audio Waveform**: Real-time audio frequency visualizer.
+- **Simulation Suite**: Test voice trigger dispatch directly without needing a microphone.
+
+### ⌚ 6. Smart Wearable Integration Hub
+- **Bluetooth BLE Sync**: Telemetry dashboard for Apple Watch, Galaxy Watch, Fitbit, or AURA Smart Ring.
+- **Biometric Heart Rate (BPM) Graph**: Real-time heart rate stream with automatic panic surge detection (triggers SOS when BPM > 140).
+- **Hardware Crown Double-Press**: Test hardware double-press gesture SOS dispatch.
+
+---
+
+## 🚀 Quick Start & Installation
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- `npm` (v9 or higher)
+
+### Setup Instructions
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YAGAVI2006/women-safety.git
+
+# 2. Navigate to project directory
+cd women-safety
+
+# 3. Install dependencies
+npm install
+
+# 4. Start local development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173/`.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Frontend**: React 19, HTML5, Vanilla CSS3 (Glassmorphism design system)
+- **Build Tool**: Vite 8
+- **Icons**: Lucide React
+- **Mapping**: Leaflet.js & React Leaflet
+- **Browser APIs**: Web Speech API, Web Audio API, Geolocation API, Web Bluetooth Protocol
+
+---
+
+## 🔒 Security & Privacy
+
+- All location links generated use client-side security tokens and configurable expiration times.
+- Background listening runs strictly on local browser Web Speech engines without external audio data storage.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
