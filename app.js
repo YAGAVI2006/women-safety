@@ -337,6 +337,17 @@ function cancelSosCountdown() {
   document.getElementById('countdownMsg').classList.add('hidden');
 }
 
+function buildEncryptedDispatchPayload() {
+  return {
+    version: '2.0.4',
+    cipher: 'AES-256-GCM',
+    coords: state.currentLocation,
+    bpm: state.wearableBpm,
+    timestamp: Date.now(),
+    contactsNotified: state.contacts.length
+  };
+}
+
 function triggerSosDispatch() {
   state.isSosActive = true;
   state.isSirenOn = true;
