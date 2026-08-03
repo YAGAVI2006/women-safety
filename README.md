@@ -43,6 +43,17 @@ A comprehensive, next-generation AI-powered emergency response and proactive per
 - **Biometric Heart Rate (BPM) Graph**: Real-time heart rate stream with automatic panic surge detection (triggers SOS when BPM > 140).
 - **Hardware Crown Double-Press**: Test hardware double-press gesture SOS dispatch.
 
+## 📋 Feature Matrix
+
+| Feature Module | Engine / Protocol | Capabilities |
+| :--- | :--- | :--- |
+| **Emergency SOS** | Web Audio API + Battery API | 3s Safety Delay / Zero-Delay Mode, Siren Oscillator, Dispatch Telemetry |
+| **Fake Call Generator** | SpeechSynthesis API | Realistic Mobile Phone Screen, Voice Script Reader, Delay Scheduler |
+| **Live Location Map** | Leaflet.js | Dynamic Marker Popups, Safe Hub Filters (Police, Hospital, Haven), Encrypted Link Sharing |
+| **Unsafe Area AI** | Risk Index Formula | Danger Heatmaps, Safest vs. Direct Shortcut Router, Hazard Reporter |
+| **Voice Activation** | Web Speech API | Hands-Free Keyword Listener (`help me`, `code red`), Audio Frequency Visualizer |
+| **Smart Wearable** | Web Bluetooth BLE | Heart Rate BPM Stream, Sudden Panic Surge SOS Auto-Trigger, Crown Double-Press Gesture |
+
 ---
 
 ## 🚀 Quick Start & Installation
