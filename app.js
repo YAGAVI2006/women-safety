@@ -34,7 +34,8 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
     { id: 1, name: 'Dad', number: '+1 (555) 019-8821', avatar: '👨‍👧', script: 'Hey sweetheart! Where are you right now? I am pulling up to pick you up in 2 minutes, wait right there.' },
     { id: 2, name: 'Police Officer Davis', number: 'Metro Precinct - Direct', avatar: '👮‍♂️', script: 'This is Officer Davis from Metro Police Dispatch. We have your live GPS location tracked and units in the area.' },
     { id: 3, name: 'Mom', number: '+1 (555) 012-4490', avatar: '👩‍👧', script: 'Hi honey! Are you on your way? Stay on the phone with me until you step inside.' },
-    { id: 4, name: 'Manager / Boss', number: '+1 (555) 018-3320', avatar: '💼', script: 'Hi, calling regarding the urgent project meeting. I need you to step into the office right away.' }
+    { id: 4, name: 'Manager / Boss', number: '+1 (555) 018-3320', avatar: '💼', script: 'Hi, calling regarding the urgent project meeting. I need you to step into the office right away.' },
+    { id: 5, name: 'Taxi Security Center', number: 'Dispatch #4829', avatar: '🚕', script: 'Hello, your cab tracking is active and we have your live trip monitored on our map.' }
   ],
   selectedProfile: null,
   callDelaySec: 0,
