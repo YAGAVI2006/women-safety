@@ -53,6 +53,11 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
     { id: 'z2', lat: 40.7085, lng: -74.0120, radius: 280, risk: 'MEDIUM', score: 62, reason: 'Isolated alleyways, low pedestrian density', color: '#ff9900' }
   ],
   selectedRoute: 'safest', // safest or fastest
+  navigationSteps: [
+    'Head north on Main St toward 1st Precinct Police Command (Well-lit)',
+    'Turn right onto Broadway Transit Plaza (24/7 CCTV Monitored)',
+    'Continue straight to Destination (High Pedestrian Density Zone)'
+  ],
   reports: [],
   triggerWords: ['help me', 'guardian sos', 'code red', 'emergency', 'save me'],
   voiceLogs: [],
