@@ -588,7 +588,16 @@ function renderMapHavenMarkers(filter) {
 
     L.marker([h.lat, h.lng], { icon: divIcon })
       .addTo(locationLayerGroup)
-      .bindPopup(`<b>${h.name}</b><br><span style="font-size:0.8rem; color:#475569;">${h.address} • 24/7 Verified</span>`);
+      .bindPopup(`
+        <div style="padding:4px; font-family:sans-serif;">
+          <strong style="color:${color}; font-size:0.95rem;">${h.name}</strong>
+          <div style="fontSize:0.8rem; margin:4px 0; color:#475569;">📍 ${h.address} • ${h.distance} away</div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <a href="tel:${h.phone}" style="background:${color}; color:#fff; padding:4px 8px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">📞 Call Now</a>
+            <a href="https://maps.google.com/?q=${h.lat},${h.lng}" target="_blank" style="background:#1e293b; color:#fff; padding:4px 8px; border-radius:6px; text-decoration:none; font-size:0.75rem;">🧭 Directions</a>
+          </div>
+        </div>
+      `);
   });
 }
 
