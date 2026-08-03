@@ -297,6 +297,16 @@ function initSosModule() {
   });
 }
 
+async function getBatteryStatusInfo() {
+  if ('getBattery' in navigator) {
+    try {
+      const b = await navigator.getBattery();
+      return `${Math.round(b.level * 100)}% (${b.charging ? 'Charging' : 'Discharging'})`;
+    } catch (e) {}
+  }
+  return '91% (Simulated)';
+}
+
 function startSosCountdown(seconds) {
   let count = seconds;
   document.getElementById('countdownVal').innerText = count;
