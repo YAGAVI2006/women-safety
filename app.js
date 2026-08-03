@@ -55,6 +55,7 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
   reports: [],
   triggerWords: ['help me', 'guardian sos', 'code red', 'emergency', 'save me'],
   voiceLogs: [],
+  noiseThreshold: 0.15, // Ambient audio noise floor threshold
   bpmHistory: [72, 75, 74, 76, 78, 76, 75, 77, 76]
 };
 
