@@ -360,6 +360,16 @@ function cancelSosDispatch() {
   badge.innerText = 'READY & SAFE';
 }
 
+function exportContactsToJson() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.contacts, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href", dataStr);
+  downloadAnchor.setAttribute("download", "aura_emergency_contacts.json");
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
 function renderContacts() {
   document.getElementById('contactCount').innerText = state.contacts.length;
   const container = document.getElementById('contactsList');
