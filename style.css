@@ -733,3 +733,14 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
+
+/* Mobile Responsive Breakpoints */
+@media (max-width: 640px) {
+  .app-container { padding: 0 12px 24px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .navbar { padding: 14px 16px; }
+  .brand-title { font-size: 1.2rem; }
+  .phone-screen { max-width: 100%; min-height: 480px; }
+  .map-container { height: 320px; }
+}
