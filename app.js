@@ -897,6 +897,12 @@ function initWearableModule() {
   });
 }
 
+function getBleSignalQuality(rssi = -54) {
+  if (rssi > -60) return { label: 'Excellent (BLE 5.2)', color: 'var(--neon-cyan)' };
+  if (rssi > -75) return { label: 'Good Signal', color: '#10b981' };
+  return { label: 'Weak Connection', color: 'var(--warning-amber)' };
+}
+
 function updateBpmUI() {
   document.getElementById('wearableStatusText').innerText = `${state.wearableBpm} BPM`;
   document.getElementById('bigBpmVal').innerText = state.wearableBpm;
