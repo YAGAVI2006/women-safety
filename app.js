@@ -100,6 +100,10 @@ function initKeyboardShortcuts() {
 // ----------------------------------------------------
 // Web Audio & Speech Synthesizer
 // ----------------------------------------------------
+/**
+ * Retrieves or initializes the Web Audio API context for sirens and ringtones.
+ * @returns {AudioContext|null}
+ */
 function getAudioContext() {
   if (!audioCtx) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -109,6 +113,11 @@ function getAudioContext() {
   return audioCtx;
 }
 
+/**
+ * Starts a dual-oscillator modulated siren sweep for emergency deterrence.
+ * @param {number} [minFreq=750] - Lower frequency bound in Hz
+ * @param {number} [maxFreq=1300] - Upper frequency bound in Hz
+ */
 function startSirenAudio(minFreq = 750, maxFreq = 1300) {
   try {
     const ctx = getAudioContext();
