@@ -1,8 +1,14 @@
-// Load initial contacts and profiles from localStorage if present
-const savedContacts = localStorage.getItem('aura_contacts');
-const savedProfiles = localStorage.getItem('aura_profiles');
+// AI Environmental Risk Calculator Formula
+function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetlightPct = 85, crowdDensity = 70) {
+  let score = 90;
+  if (timeHour >= 22 || timeHour <= 5) score -= 25;
+  else if (timeHour >= 19 || timeHour < 22) score -= 12;
+  score += (streetlightPct - 50) * 0.2;
+  if (crowdDensity < 30) score -= 15;
+  return Math.max(15, Math.min(98, Math.round(score)));
+}
 
-const state = {
+// State Store
   activeTab: 'sos',
   isSosActive: false,
   isSirenOn: false,
