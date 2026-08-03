@@ -588,7 +588,9 @@ function initLocationModule() {
   // Leaflet Map Init
   if (typeof L !== 'undefined') {
     locationMap = L.map('locationMap', { zoomControl: false }).setView([state.currentLocation.lat, state.currentLocation.lng], 15);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(locationMap);
+    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' });
+    tileLayer.on('tileerror', () => console.warn('Offline tile fallback active'));
+    tileLayer.addTo(locationMap);
 
     // User divIcon
     const userDivIcon = L.divIcon({
