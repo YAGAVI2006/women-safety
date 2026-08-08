@@ -131,6 +131,29 @@ function getAudioContext() {
  * @param {number} [minFreq=750] - Lower frequency bound in Hz
  * @param {number} [maxFreq=1300] - Upper frequency bound in Hz
  */
+let strobeInterval = null;
+
+function toggleScreenStrobe(enable) {
+  let strobeElem = document.getElementById('strobeOverlay');
+  if (!strobeElem) {
+    strobeElem = document.createElement('div');
+    strobeElem.id = 'strobeOverlay';
+    strobeElem.className = 'strobe-overlay hidden';
+    document.body.appendChild(strobeElem);
+  }
+  if (enable) {
+    strobeElem.classList.remove('hidden');
+    let white = false;
+    strobeInterval = setInterval(() => {
+      strobeElem.style.background = white ? '#ffffff' : '#ff0000';
+      white = !white;
+    }, 120);
+  } else {
+    if (strobeInterval) clearInterval(strobeInterval);
+    strobeElem.classList.add('hidden');
+  }
+}
+
 function startSirenAudio(minFreq = 750, maxFreq = 1300) {
   try {
     const ctx = getAudioContext();

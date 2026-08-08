@@ -66,6 +66,17 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Utility Classes */
 .hidden { display: none !important; }
+.strobe-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
 .flex-row { display: flex; flex-direction: row; }
 .flex-column { display: flex; flex-direction: column; }
 .flex-center { display: flex; align-items: center; justify-content: center; }
