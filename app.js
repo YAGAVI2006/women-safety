@@ -1021,6 +1021,14 @@ function getBleSignalQuality(rssi = -54) {
   return { label: 'Weak Connection', color: 'var(--warning-amber)' };
 }
 
+function detectSuddenFall(accelZ = 24.5, onFallTrigger) {
+  if (accelZ > 22.0) {
+    if (onFallTrigger) onFallTrigger();
+    return true;
+  }
+  return false;
+}
+
 function updateBpmUI() {
   document.getElementById('wearableStatusText').innerText = `${state.wearableBpm} BPM`;
   document.getElementById('bigBpmVal').innerText = state.wearableBpm;
