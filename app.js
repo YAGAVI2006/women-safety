@@ -690,6 +690,11 @@ function renderMapHavenMarkers(filter) {
   });
 }
 
+function checkGeofenceBoundary(userLat, userLng, safeLat, safeLng, maxRadiusMeters = 500) {
+  const distKm = calculateHaversineDistance(userLat, userLng, safeLat, safeLng);
+  return (distKm * 1000) <= maxRadiusMeters;
+}
+
 function calculateHaversineDistance(lat1, lon1, lat2, lon2) {
   const R = 6371; // Earth radius in km
   const dLat = (lat2 - lat1) * (Math.PI / 180);
