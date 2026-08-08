@@ -62,6 +62,12 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
     'Continue straight to Destination (High Pedestrian Density Zone)'
   ],
   reports: [],
+  emergencyPhrasesDictionary: {
+    en: 'Emergency! Please send help to my live location.',
+    es: '¡Emergencia! Por favor envíe ayuda a mi ubicación.',
+    hi: 'आपातकालीन! कृपया मेरे लाइव स्थान पर सहायता भेजें।',
+    fr: 'Urgence! Veuillez envoyer de l\'aide à ma position.'
+  },
   triggerWords: ['help me', 'guardian sos', 'code red', 'emergency', 'save me'],
   voiceLogs: [],
   noiseThreshold: 0.15, // Ambient audio noise floor threshold
