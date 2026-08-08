@@ -207,6 +207,23 @@ function stopSirenAudio() {
   } catch (e) {}
 }
 
+function playBeepSound(freq = 880, durationMs = 150) {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (durationMs / 1000));
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + (durationMs / 1000));
+  } catch (e) {}
+}
+
 function playRingtone() {
   stopRingtone();
   const ctx = getAudioContext();
