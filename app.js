@@ -558,6 +558,10 @@ function triggerRingingCall() {
   state.callState = 'RINGING';
   playRingtone();
 
+  if ('vibrate' in navigator) {
+    navigator.vibrate([500, 250, 500, 250, 500]);
+  }
+
   document.getElementById('phoneCallBadge').className = 'badge-pill red';
   document.getElementById('phoneCallBadge').innerText = 'INCOMING CALL...';
   document.getElementById('ringingActions').classList.remove('hidden');
