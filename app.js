@@ -1,8 +1,11 @@
 // AI Environmental Risk Calculator Formula
+function isDaylightHours(hour = new Date().getHours()) {
+  return hour >= 6 && hour < 19;
+}
+
 function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetlightPct = 85, crowdDensity = 70) {
   let score = 90;
-  if (timeHour >= 22 || timeHour <= 5) score -= 25;
-  else if (timeHour >= 19 || timeHour < 22) score -= 12;
+  if (!isDaylightHours(timeHour)) score -= (timeHour >= 22 || timeHour <= 5) ? 25 : 12;
   score += (streetlightPct - 50) * 0.2;
   if (crowdDensity < 30) score -= 15;
   return Math.max(15, Math.min(98, Math.round(score)));
