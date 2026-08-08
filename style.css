@@ -419,6 +419,12 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: rotate(360deg); }
 }
 
+.danger-zone-pulse {
+  border-color: var(--primary-sos) !important;
+  box-shadow: 0 0 30px rgba(255, 46, 99, 0.6), inset 0 0 15px rgba(255, 46, 99, 0.2);
+  animation: pulse-sos 1.8s infinite;
+}
+
 .radar-sweep {
   animation: radar-scan 4s linear infinite;
 }
