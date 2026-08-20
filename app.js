@@ -276,6 +276,14 @@ function stopDialogue() {
 // Navigation Controller
 // ----------------------------------------------------
 function initNavigation() {
+  function autoSaveStateBackup() {
+    try {
+      localStorage.setItem('aura_contacts', JSON.stringify(state.contacts));
+      localStorage.setItem('aura_profiles', JSON.stringify(state.callerProfiles));
+      localStorage.setItem('aura_last_backup', new Date().toISOString());
+    } catch (e) {}
+  }
+
   const tabs = document.querySelectorAll('.nav-tab');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
