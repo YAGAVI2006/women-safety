@@ -231,7 +231,7 @@ function playBeepSound(freq = 880, durationMs = 150) {
   } catch (e) {}
 }
 
-function playRingtone() {
+function playRingtone(pitchMultiplier = 1.0) {
   stopRingtone();
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -240,8 +240,8 @@ function playRingtone() {
     try {
       const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
       o1.type = 'sine'; o2.type = 'sine';
-      o1.frequency.setValueAtTime(440, ctx.currentTime);
-      o2.frequency.setValueAtTime(480, ctx.currentTime);
+      o1.frequency.setValueAtTime(440 * pitchMultiplier, ctx.currentTime);
+      o2.frequency.setValueAtTime(480 * pitchMultiplier, ctx.currentTime);
       g.gain.setValueAtTime(0.25, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
       o1.connect(g); o2.connect(g); g.connect(ctx.destination);
