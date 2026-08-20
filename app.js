@@ -717,6 +717,12 @@ function renderMapHavenMarkers(filter) {
   });
 }
 
+function estimateMovementMode(speedKmh = 4.5) {
+  if (speedKmh <= 6) return { mode: 'Walking', icon: '🚶‍♀️' };
+  if (speedKmh <= 25) return { mode: 'Cycling / Transit', icon: '🚴‍♀️' };
+  return { mode: 'Vehicle / Taxi', icon: '🚗' };
+}
+
 function checkGeofenceBoundary(userLat, userLng, safeLat, safeLng, maxRadiusMeters = 500) {
   const distKm = calculateHaversineDistance(userLat, userLng, safeLat, safeLng);
   return (distKm * 1000) <= maxRadiusMeters;
