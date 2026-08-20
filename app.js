@@ -33,6 +33,7 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
     { id: 3, name: 'Metro Police Command', phone: '911' }
   ],
   dispatchLogs: [],
+  audioRecordingSec: 0,
   callerProfiles: savedProfiles ? JSON.parse(savedProfiles) : [
     { id: 1, name: 'Dad', number: '+1 (555) 019-8821', avatar: '👨‍👧', script: 'Hey sweetheart! Where are you right now? I am pulling up to pick you up in 2 minutes, wait right there.' },
     { id: 2, name: 'Police Officer Davis', number: 'Metro Precinct - Direct', avatar: '👮‍♂️', script: 'This is Officer Davis from Metro Police Dispatch. We have your live GPS location tracked and units in the area.' },
