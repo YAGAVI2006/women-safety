@@ -3,11 +3,12 @@ function isDaylightHours(hour = new Date().getHours()) {
   return hour >= 6 && hour < 19;
 }
 
-function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetlightPct = 85, crowdDensity = 70) {
+function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetlightPct = 85, crowdDensity = 70, weatherCondition = 'clear') {
   let score = 90;
   if (!isDaylightHours(timeHour)) score -= (timeHour >= 22 || timeHour <= 5) ? 25 : 12;
   score += (streetlightPct - 50) * 0.2;
   if (crowdDensity < 30) score -= 15;
+  if (weatherCondition === 'fog' || weatherCondition === 'heavy_rain') score -= 10;
   return Math.max(15, Math.min(98, Math.round(score)));
 }
 
