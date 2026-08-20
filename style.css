@@ -428,6 +428,18 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: rotate(360deg); }
 }
 
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 20, 35, 0.95) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 20, 35, 0.95) !important;
+}
+
 .danger-zone-pulse {
   border-color: var(--primary-sos) !important;
   box-shadow: 0 0 30px rgba(255, 46, 99, 0.6), inset 0 0 15px rgba(255, 46, 99, 0.2);
