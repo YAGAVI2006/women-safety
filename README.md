@@ -56,7 +56,18 @@ A comprehensive, next-generation AI-powered emergency response and proactive per
 
 ---
 
-## 🚀 Quick Start & Installation
+## 🌐 Browser Compatibility Matrix
+
+| Browser | Web Speech API | Web Audio Siren | Geolocation | Web Bluetooth | PWA Install |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Google Chrome** | ✅ Supported | ✅ Supported | ✅ Supported | ✅ Supported | ✅ Supported |
+| **Microsoft Edge** | ✅ Supported | ✅ Supported | ✅ Supported | ✅ Supported | ✅ Supported |
+| **Apple Safari (iOS/macOS)** | ⚠️ Speech Fallback | ✅ Supported | ✅ Supported | ⚠️ BLE Core | ✅ Supported |
+| **Mozilla Firefox** | ⚠️ Speech Fallback | ✅ Supported | ✅ Supported | ⚠️ Experimental | ✅ Supported |
+
+---
+
+## 📱 Progressive Web App (PWA) Installation
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18 or higher recommended)
