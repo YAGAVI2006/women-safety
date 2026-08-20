@@ -785,3 +785,8 @@ h1, h2, h3, h4, h5, h6 {
   .phone-screen { max-width: 100%; min-height: 480px; }
   .map-container { height: 320px; }
 }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .phone-screen { min-height: 380px; }
+  .map-container { height: 260px; }
+}
