@@ -73,7 +73,8 @@ function calculateEnvironmentalRisk(timeHour = new Date().getHours(), streetligh
   triggerWords: ['help me', 'guardian sos', 'code red', 'emergency', 'save me'],
   voiceLogs: [],
   noiseThreshold: 0.15, // Ambient audio noise floor threshold
-  bpmHistory: [72, 75, 74, 76, 78, 76, 75, 77, 76]
+  bpmHistory: [72, 75, 74, 76, 78, 76, 75, 77, 76],
+  spO2Percentage: 98 // Blood oxygen saturation telemetry
 };
 
 // Global Timers & Web Audio Nodes
