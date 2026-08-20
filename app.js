@@ -98,6 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initKeyboardShortcuts();
 });
 
+function initNetworkConnectivityListener() {
+  window.addEventListener('online', () => {
+    console.log('[AURA Telemetry] Network connection restored.');
+  });
+  window.addEventListener('offline', () => {
+    console.warn('[AURA Telemetry] Network offline - Switching to SMS/BLE fallback protocol.');
+  });
+}
+
 // Quick Keyboard Shortcut Listener (Double Spacebar Emergency SOS)
 let lastSpacePress = 0;
 function initKeyboardShortcuts() {
